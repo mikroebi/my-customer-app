@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت مشتریان</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>لیست مشتریان</h1>
+        <!-- باکس جستجو -->
+        <div class="card search-card" style="padding: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+            <span style="font-weight: bold;">🔍 جستجو:</span>
+            <input type="text" id="search-box" placeholder="نام، کد ملی، موبایل یا آدرس را بنویسید..." 
+                   style="flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 5px;">
+        </div>
+        <div class="card form-card">
+            <h3 id="form-title">افزودن مشتری جدید</h3>
+            <form id="customer-form">
+                <input type="hidden" id="customer-id">
+                <div class="row">
+                    <input type="text" id="name" placeholder="نام" required>
+                    <input type="text" id="surname" placeholder="نام خانوادگی" required>
+                </div>
+                <div class="row">
+                    <input type="text" id="national_code" placeholder="کد ملی">
+                    <input type="text" id="mobile" placeholder="تلفن همراه">
+                </div>
+                <div class="row">
+                    <input type="text" id="address" placeholder="آدرس" style="flex:1;">
+                </div>
+                <div class="actions">
+                    <button type="submit" id="submit-btn" class="btn btn-primary">ذخیره</button>
+                    <button type="button" id="cancel-btn" class="btn btn-secondary" style="display: none;">انصراف</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نام و نام خانوادگی</th>
+                            <th>کد ملی</th>
+                            <th>تلفن</th>
+                            <th>آدرس</th>
+                            <th style="width: 150px;">عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customer-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
